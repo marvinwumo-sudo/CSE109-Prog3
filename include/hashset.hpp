@@ -1,10 +1,17 @@
+#ifndef HASHSET_HPP
+#define HASHSET_HPP
+#include "linkedlist.h"
+
 class HashSet {
   private:
     // The backbone of the hash set. This is an array of Linked List pointers.
-    LinkedList** array;
+    List** array;
 
     // The number of buckets in the array
     size_t size; 
+
+    // The number of elements in the hash set
+    size_t count;
 
     // Generate a prehash for an item with a given size
     unsigned long prehash(int item);
@@ -50,4 +57,8 @@ unsigned long prehash(unsigned char *str) {
     }
     return h;
 }*/
+#endif
+
+
+
 
