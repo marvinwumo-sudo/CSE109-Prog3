@@ -1,4 +1,4 @@
-#include "hashset.h"
+#include "../include/hashset.hpp"
 #include "stdbool.h"
 
 int test(char* label, bool a, bool b) {
@@ -67,6 +67,11 @@ int main() {
   test("Test4", hs.contains(a), false); // the item should be gone
   test("Test5", hs.remove(a), false); // can't remove again
   test("Test6", hs.insert(a), true); // but we can add it back
+  test("Test7", hs.contains(a), true);// the item come back again
+  test("Test8", hs.insert(h), false);// can't insert h again
+  test("Test9", hs.remove(h), true);// remove an unexisting element should fail
+  test("Test10", hs.insert(h), true);// insert h should be successful again
+
 
 
   return 0;
