@@ -1,4 +1,4 @@
-#include "hashset.h"
+#include "hashset.hpp"
 #include <stdlib.h> 
 
 int main() {
