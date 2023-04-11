@@ -17,31 +17,26 @@ unsigned long HashSet::prehash(int item) {
         h = ((h << 5) + h) + c;
     }
     return h;
-   /* unsigned long h = 5381;
-    unsigned char *p = reinterpret_cast<unsigned char*>(&item);
-    for (size_t i = 0; i < sizeof(T); i++) {
-        h = ((h << 5) + h) + (*p++);
-    }
-    return h;*/
+  
 }
 
-HashSet::HashSet(size_t size) {
+HashSet::HashSet(size_t size) {//constructor
     this->size_1 = size;
-    array = (List**)malloc(size*(sizeof(List)));
+    array = (List**)malloc(size*(sizeof(List)));//malloc for List**
     array = new List*[size];
     for (size_t i = 0; i < size; i++) {
-        array[i] = (List*)malloc(sizeof(List));
+        array[i] = (List*)malloc(sizeof(List));//malloc for List*
         initList(array[i]);
     }
     this->array = array;
     count = 0;
 }
 
-HashSet::~HashSet() {
+HashSet::~HashSet() {//destructor
     for (size_t i = 0; i < size_1; i++) {
-        delete array[i];
+        delete array[i];//free List* memory
     }
-    delete[] array;
+    delete[] array;//free List** memory
     
 }
 
@@ -79,8 +74,8 @@ bool HashSet::insert(int item) {
 bool HashSet::remove(int item) {
     unsigned long index = hash(item);
     //List* bucket = array[index];
-    if (contains_1(array[index],&item)) {
-        for(int i=0; i<size(array[index]);i++){
+    if (contains_1(array[index],&item)) {//check whether the linkedlist contains the item
+        for(int i=0; i<size(array[index]);i++){//walk through the linekdlist
             if(itemAtIndex(array[index],i)==&item){
                 removeAtIndex(array[index],i);
 
@@ -102,7 +97,7 @@ bool HashSet::contains(int item) {
 }
 
 
-size_t HashSet::len() {
+size_t HashSet::len() {// return number of items
     return count;
 }
 
@@ -114,7 +109,7 @@ size_t HashSet::capacity() {
         }
     }
 
-    return (empty_buckets-size_1*(1-0.7));
+    return (empty_buckets-size_1*(1-0.7));// return the number of the empty bucket before reallocating with threshold of 70 for resize
 }
 
 // Print Table. You can do this in a way that helps you implement your hash set.
