@@ -8,17 +8,20 @@ class HashSet {
     List** array;
 
     // The number of buckets in the array
-    size_t size; 
+    size_t size_1; 
 
     // The number of elements in the hash set
     size_t count;
+
+    //loadfactor
+    double lf;
 
     // Generate a prehash for an item with a given size
     unsigned long prehash(int item);
 
   public:
     // Initialize an empty hash set, where size is the number of buckets in the array
-    HashSet(size_t size);
+    HashSet(size_t size_1);
 
     // Free all memory allocated by the hash set
     ~HashSet();
@@ -28,7 +31,6 @@ class HashSet {
 
     // Insert item in the set. Return true if the item was inserted, false if it wasn't (i.e. it was already in the set)
     // Recalculate the load factor after each successful insert (round to nearest whole number).
-    // If the load factor exceeds 70 after insert, resize the table to hold twice the number of buckets.
     bool insert(int item);
 
     // Remove an item from the set. Return true if it was removed, false if it wasn't (i.e. it wasn't in the set to begin with)

@@ -26,7 +26,7 @@ unsigned long HashSet::prehash(int item) {
 }
 
 HashSet::HashSet(size_t size) {
-    this->size = size;
+    this->size_1 = size;
     array = (List**)malloc(size*(sizeof(List)));
     array = new List*[size];
     for (size_t i = 0; i < size; i++) {
@@ -38,7 +38,7 @@ HashSet::HashSet(size_t size) {
 }
 
 HashSet::~HashSet() {
-    for (size_t i = 0; i < size; i++) {
+    for (size_t i = 0; i < size_1; i++) {
         delete array[i];
     }
     delete[] array;
@@ -49,7 +49,7 @@ unsigned long HashSet::hash(int item) {
     // run item through prehash function to get initial index
     unsigned long index = prehash(item);
      // Calculate the bucket index by taking the modulus of the prehash value with the size of the hash set
-  unsigned long bucket_index = index % size;
+  unsigned long bucket_index = index % size_1;
 
     
     return bucket_index;
@@ -69,20 +69,20 @@ bool HashSet::insert(int item) {
 
     // increase count and check if resize is necessary
     count++;
-    /*if (count > 0.7 * size) {
-        resize();
-    }*/
+    
+    //recalculate the load factor
+    lf = count/size_1;
 
     return true;
 }
 
 bool HashSet::remove(int item) {
     unsigned long index = hash(item);
-    List* bucket = this->array[index];
-    if (bucket->contains((List*)bucket,&item)) {
-        for(int i=0; i<bucket->size(bucket);i++){
-            if(bucket->itemAtIndex(i)==item){
-                bucket->removeAtIndex(i);
+    //List* bucket = array[index];
+    if (contains_1(array[index],&item)) {
+        for(int i=0; i<size(array[index]);i++){
+            if(itemAtIndex(array[index],i)==&item){
+                removeAtIndex(array[index],i);
 
             }
 
@@ -97,8 +97,8 @@ bool HashSet::remove(int item) {
 
 bool HashSet::contains(int item) {
     unsigned long index = hash(item);
-    List* bucket = array[index];
-    return bucket->contains(bucket,item);
+    //List* bucket = array[index];
+    return contains_1(array[index],&item);
 }
 
 
@@ -108,19 +108,19 @@ size_t HashSet::len() {
 
 size_t HashSet::capacity() {
     size_t empty_buckets = 0;
-    for (size_t i = 0; i < size; i++) {
-        if (array[i]->size(array[i]) == 0) {
+    for (size_t i = 0; i < size_1; i++) {
+        if (size(array[i]) == 0) {
             empty_buckets++;
         }
     }
 
-    return (empty_buckets-size*(1-0.7));
+    return (empty_buckets-size_1*(1-0.7));
 }
 
 // Print Table. You can do this in a way that helps you implement your hash set.
 void HashSet::print() {
-    for (size_t i = 0; i < size; i++) {
+    for (size_t i = 0; i < size_1; i++) {
         
-        array[i]->printList(array[i]);
+        printList(array[i]);
     }
 }

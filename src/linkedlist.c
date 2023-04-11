@@ -68,15 +68,15 @@ int insertAtHead(List* lp, void* item) {
 //Add new item at beginning of the list.
 int insertAtIndex(List * list, int index, void* item) {
 	Node* to_insert;
-	to_insert = createNode(item);
-	if (to_insert == NULL) {
+	to_insert = createNode(item);//create the node
+	if (to_insert == NULL) {//make sure new node is not NULL
 		return 0;
 	}
 
 	int i = 0;
 	Node* prev;
-	Node* node = list->head;
-	while (node != NULL) {
+	Node* node = list->head;//set node to head
+	while (node != NULL) {//loop through the lists
 		if (i == index) {
 			prev->next = to_insert;
 			to_insert->next = node;
@@ -131,7 +131,7 @@ void* removeHead(List * lp) {
 		item = lp->head->item;
 		Node* old_head = lp->head;
 		lp->head = lp->head->next;	
-		free(old_head);	
+		free(old_head);	//free unused memory
 	}	
 	return item;
 }
@@ -167,8 +167,8 @@ void* removeTail(List * lp) {
 
 void* itemAtIndex(List* list, int index) {
 	int i = 0;
-	Node* node = list->head;
-	while (node != NULL) {
+	Node* node = list->head;// set the node to head
+	while (node != NULL) {//loop through the list
 		if (i == index) {
 			return node->item;
 		} else if (i > index) {
